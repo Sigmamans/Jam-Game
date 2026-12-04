@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://44d6dohoook0"]
+
+[ext_resource type="Script" uid="uid://blelhn8l50pc6" path="res://Scene/character_body_2d.gd" id="1_emx41"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jk7c4"]
+radius = 201.80437
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jk7c4"]
+size = Vector2(928, 173)
+
+[node name="World" type="Node2D" unique_id=800168323]
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=497002892]
+position = Vector2(613.00006, 198)
+scale = Vector2(0.600996, 0.59928036)
+script = ExtResource("1_emx41")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=91395665]
+position = Vector2(1.3225708, -0.12283325)
+shape = SubResource("CircleShape2D_jk7c4")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=607511295]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=385757638]
+position = Vector2(583, 462)
+shape = SubResource("RectangleShape2D_jk7c4")

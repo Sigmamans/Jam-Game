@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://duuwj88co0rnr"
-path="res://.godot/imported/bananana.png-5514ccae21e262f29cffa7f02f9537bd.ctex"
+path="res://.godot/imported/bananana.png-4e9618441c36393c9be41702eb89f9c7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://bananana.png"
-dest_files=["res://.godot/imported/bananana.png-5514ccae21e262f29cffa7f02f9537bd.ctex"]
+source_file="res://Sprite/bananana.png"
+dest_files=["res://.godot/imported/bananana.png-4e9618441c36393c9be41702eb89f9c7.ctex"]
 
 [params]
 

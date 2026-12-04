@@ -13,7 +13,7 @@ config_version=5
 config/name="Gam_jame"
 run/main_scene="uid://44d6dohoook0"
 config/features=PackedStringArray("4.7", "Forward Plus")
-config/icon="res://icon.svg"
+config/icon="res://Sprite/icon.svg"
 
 [display]
 
