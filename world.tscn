@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://c70prnuyoeg0s"]
+
+[ext_resource type="Texture2D" path="res://bananana.png" id="1_f3sb7"]
+[ext_resource type="Script" path="res://character_body_2d.gd" id="1_tlwt5"]
+[ext_resource type="Texture2D" path="res://Back_e_rooms.png" id="3_aqk2v"]
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_036b0"]
+_surfaces = [{
+"2d": true,
+"aabb": AABB(-250, -250, 0, 456, 500, 0),
+"attribute_data": PackedByteArray(0, 0, 0, 0, 0, 0, 128, 63, 213, 120, 105, 63, 0, 0, 128, 63, 213, 120, 105, 63, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0),
+"format": 34393296913,
+"index_count": 6,
+"index_data": PackedByteArray(0, 0, 3, 0, 2, 0, 2, 0, 1, 0, 0, 0),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray(0, 0, 122, 195, 0, 0, 122, 67, 0, 0, 78, 67, 0, 0, 122, 67, 0, 0, 78, 67, 0, 0, 122, 195, 0, 0, 122, 195, 0, 0, 122, 195)
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jk7c4"]
+radius = 201.80437
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jk7c4"]
+size = Vector2(928, 173)
+
+[node name="World" type="Node2D" unique_id=800168323]
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=497002892]
+position = Vector2(613.00006, 198)
+scale = Vector2(0.600996, 0.59928036)
+script = ExtResource("1_tlwt5")
+
+[node name="Bananana" type="MeshInstance2D" parent="CharacterBody2D" unique_id=1954698594]
+position = Vector2(24.32251, -6.1228027)
+scale = Vector2(0.7894738, 0.663)
+mesh = SubResource("ArrayMesh_036b0")
+texture = ExtResource("1_f3sb7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=91395665]
+position = Vector2(1.3225708, -0.12283325)
+shape = SubResource("CircleShape2D_jk7c4")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=607511295]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=385757638]
+position = Vector2(583, 462)
+shape = SubResource("RectangleShape2D_jk7c4")
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D" unique_id=1943024538]
+position = Vector2(583, 469)
+scale = Vector2(0.49670509, 0.17128536)
+texture = ExtResource("3_aqk2v")
