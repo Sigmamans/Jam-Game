@@ -1,6 +1,32 @@
-[gd_scene format=3 uid="uid://44d6dohoook0"]
+[gd_scene format=3 uid="uid://ctcjgokplgww2"]
 
-[ext_resource type="Script" uid="uid://blelhn8l50pc6" path="res://Script/character_body_2d.gd" id="1_emx41"]
+[sub_resource type="GDScript" id="GDScript_xtl80"]
+script/source = "extends CharacterBody2D
+
+
+const SPEED = 300.0
+const JUMP_VELOCITY = -400.0
+
+
+func _physics_process(delta: float) -> void:
+	# Add the gravity.
+	if not is_on_floor():
+		velocity += get_gravity() * delta
+
+	# Handle jump.
+	if Input.is_action_just_pressed(\"ui_accept\") and is_on_floor():
+		velocity.y = JUMP_VELOCITY
+
+	# Get the input direction and handle the movement/deceleration.
+	# As good practice, you should replace UI actions with custom gameplay actions.
+	var direction := Input.get_axis(\"ui_left\", \"ui_right\")
+	if direction:
+		velocity.x = direction * SPEED
+	else:
+		velocity.x = move_toward(velocity.x, 0, SPEED)
+
+	move_and_slide()
+"
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_jk7c4"]
 radius = 201.80437
@@ -13,7 +39,7 @@ size = Vector2(928, 173)
 [node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=497002892]
 position = Vector2(613.00006, 198)
 scale = Vector2(0.600996, 0.59928036)
-script = ExtResource("1_emx41")
+script = SubResource("GDScript_xtl80")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=91395665]
 position = Vector2(1.3225708, -0.12283325)
