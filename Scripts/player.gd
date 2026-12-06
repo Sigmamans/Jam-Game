@@ -2,21 +2,32 @@ extends CharacterBody3D
 
 var direction:Vector3
 var facing:Vector3
-var camera:Camera3D
+@onready var camera:Camera3D = $Camera3D
+var inputDirection:Vector3
 
-func _ready() -> void:
-	camera = get_node("Camera3D")
+@export var acceleration:Vector3
+@export var accelerationSpeed:float = 10
 
-func _physics_process(_delta: float) -> void:
-	direction = Vector3.ZERO
-	direction += (camera.transform.basis.z) * (int(Input.is_action_pressed("Backward")) - int(Input.is_action_pressed("Forward")))
-	direction += (camera.transform.basis.x) * (int(Input.is_action_pressed("Right")) - int(Input.is_action_pressed("Left")))
+@export var friction:float = 0.9
+
+
+func _physics_process(delta: float) -> void:
+	acceleration = Vector3.ZERO
+	inputDirection.x = (int(Input.is_action_pressed("Backward")) - int(Input.is_action_pressed("Forward")))
+	#inputDirection.z
+	inputDirection.y = (int(Input.is_action_pressed("Right")) - int(Input.is_action_pressed("Left")))
+	inputDirection = inputDirection.normalized()
 	
 	#direction += (Vector3.UP) * (int(Input.is_action_pressed("Jump")) - int(Input.is_action_pressed("Down")))
+	
+	direction = inputDirection
 	
 	if Input.is_action_just_pressed("Jump"):
 		pass
 	
-	velocity = direction
+	acceleration += Vector3(direction.y, 0, direction.x) * accelerationSpeed * delta
+	
+	velocity += (acceleration)
+	velocity *= (friction)
 	
 	move_and_slide()
