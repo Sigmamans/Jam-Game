@@ -5,9 +5,9 @@ var mouseSensitivity = 0.006
 var rot_x = 0
 var rot_y = 0
 
-var gravity = -0.8
+var gravity = -0.08
 
-var jump = 5
+var jump = 2
 
 var speed = 9.8
 
@@ -25,7 +25,7 @@ func _physics_process(_delta: float) -> void:
 		virticle = Vector3(0,jump,0)
 	else:
 		virticle.y += gravity
-		virticle.y = clamp(virticle.y,gravity,jump)
+		virticle.y = clamp(virticle.y,gravity*10,jump)
 	
 	velocity = Vector3(direction.normalized().x, virticle.y ,direction.normalized().z) * speed
 	
