@@ -5,16 +5,30 @@ var mouseSensitivity = 0.01
 var rot_x = 0
 var rot_y = 0
 
-var speed = 20
+var gravity = -0.8
+
+var jump = 5
+
+var speed = 9.8
 
 var direction:Vector3
+
+var virticle = Vector3()
 
 func _physics_process(_delta: float) -> void:
 	direction = Vector3.ZERO
 	direction += (transform.basis.z) * (int(Input.is_action_pressed("Backward")) - int(Input.is_action_pressed("Forward")))
 	direction += (transform.basis.x) * (int(Input.is_action_pressed("Right")) - int(Input.is_action_pressed("Left")))
 	direction += (Vector3.UP) * (int(Input.is_action_pressed("Jump")) - int(Input.is_action_pressed("Down")))
-	velocity = direction.normalized() * speed
+	
+	if Input.is_action_just_pressed("Jump"):
+		virticle = Vector3(0,jump,0)
+	else:
+		virticle.y += gravity
+		virticle.y = clamp(virticle.y,gravity,jump)
+	
+	velocity = Vector3(direction.normalized().x, virticle.y ,direction.normalized().z) * speed
+	
 	move_and_slide()
 
 func _input(event):
