@@ -17,6 +17,6 @@ func _physics_process(_delta: float) -> void:
 	if Input.is_action_just_pressed("Jump"):
 		pass
 	
-	velocity = direction
+	velocity = direction * 20
 	
 	move_and_slide()

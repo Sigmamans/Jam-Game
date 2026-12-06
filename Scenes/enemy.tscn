@@ -12,7 +12,7 @@ material = SubResource("StandardMaterial3D_hmt4g")
 radius = 0.5527344
 height = 1.107666
 
-[node name="enemy" type="CharacterBody3D" unique_id=1660201768]
+[node name="enemy" type="CharacterBody3D" unique_id=1660201768 groups=["enemy"]]
 script = ExtResource("1_7k104")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1049772848]

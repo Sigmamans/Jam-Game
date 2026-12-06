@@ -22,14 +22,11 @@ func _physics_process(delta: float) -> void:
 	var current_location = global_transform.origin
 	var new_velocity = (next_location - current_location).normalized() * speed
 	
-	velocity = velocity.move_toward(new_velocity,1.25)
+	velocity = velocity.move_toward(new_velocity,100.25)
 	
-	nav.set_
+	
 	
 	move_and_slide()
 	
-	print(nav.get_next_path_position())
-
-
-func _on_navigation_agent_3d_path_changed() -> void:
-	pass # Replace with function body.
+func update_target_location(target_location):
+	nav.set_target_position(target_location)
