@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://44d6dohoook0"]
 
 [ext_resource type="PackedScene" uid="uid://b30b2bw5vnxin" path="res://player.tscn" id="1_f3sb7"]
+[ext_resource type="Script" uid="uid://bkhou4qp83h7c" path="res://world.gd" id="1_fj7yv"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_f3sb7"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -20,6 +21,7 @@ glow_enabled = true
 data = PackedVector3Array(1, 0, 1, -1, 0, 1, 1, 0, -1, -1, 0, 1, -1, 0, -1, 1, 0, -1)
 
 [node name="World" type="Node3D" unique_id=764315221]
+script = ExtResource("1_fj7yv")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1046224854]
 environment = SubResource("Environment_tlwt5")

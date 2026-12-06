@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://44d6dohoook0"]
+
+[ext_resource type="PackedScene" uid="uid://b30b2bw5vnxin" path="res://player.tscn" id="1_f3sb7"]
+[ext_resource type="Script" uid="uid://bkhou4qp83h7c" path="res://world.gd" id="1_fj7yv"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_f3sb7"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_fj7yv"]
+sky_material = SubResource("ProceduralSkyMaterial_f3sb7")
+
+[sub_resource type="Environment" id="Environment_tlwt5"]
+background_mode = 2
+sky = SubResource("Sky_fj7yv")
+glow_enabled = true
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_jk7c4"]
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_gv5m4"]
+data = PackedVector3Array(1, 0, 1, -1, 0, 1, 1, 0, -1, -1, 0, 1, -1, 0, -1, 1, 0, -1)
+
+[node name="World" type="Node3D" unique_id=764315221]
+script = ExtResource("1_fj7yv")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1046224854]
+environment = SubResource("Environment_tlwt5")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=311631053]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1166359209]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=1038331072]
+mesh = SubResource("PlaneMesh_jk7c4")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=519187933]
+shape = SubResource("ConcavePolygonShape3D_gv5m4")
+
+[node name="player" parent="." unique_id=1873589700 instance=ExtResource("1_f3sb7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.1200333, 0)

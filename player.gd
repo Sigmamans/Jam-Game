@@ -1,28 +1,27 @@
 extends CharacterBody3D
 
+var mouseSensitivity = 0.01
 
-const SPEED = 5.0
-const JUMP_VELOCITY = 4.5
+var rot_x = 0
+var rot_y = 0
 
+var speed = 20
 
-func _physics_process(delta: float) -> void:
-	# Add the gravity.
-	if not is_on_floor():
-		velocity += get_gravity() * delta
+var direction:Vector3
 
-	# Handle jump.
-	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
-		velocity.y = JUMP_VELOCITY
-
-	# Get the input direction and handle the movement/deceleration.
-	# As good practice, you should replace UI actions with custom gameplay actions.
-	var input_dir := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
-	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
-	if direction:
-		velocity.x = direction.x * SPEED
-		velocity.z = direction.z * SPEED
-	else:
-		velocity.x = move_toward(velocity.x, 0, SPEED)
-		velocity.z = move_toward(velocity.z, 0, SPEED)
-
+func _physics_process(_delta: float) -> void:
+	direction = Vector3.ZERO
+	direction += (transform.basis.z) * (int(Input.is_action_pressed("Backward")) - int(Input.is_action_pressed("Forward")))
+	direction += (transform.basis.x) * (int(Input.is_action_pressed("Right")) - int(Input.is_action_pressed("Left")))
+	direction += (Vector3.UP) * (int(Input.is_action_pressed("Jump")) - int(Input.is_action_pressed("Down")))
+	velocity = direction.normalized() * speed
 	move_and_slide()
+
+func _input(event):
+	if event is InputEventMouseMotion:
+		rot_x -= event.screen_relative.x * mouseSensitivity
+		rot_y -= event.screen_relative.y * mouseSensitivity
+		rot_y = clamp(rot_y, -1.57, 1.57) #stinky radians
+		transform.basis = Basis() # reset rotation
+		rotate_object_local(Vector3(0, 1, 0), rot_x) # first rotate in Y
+		rotate_object_local(Vector3(1, 0, 0), rot_y) # then rotate in X
