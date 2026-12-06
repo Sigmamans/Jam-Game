@@ -12,7 +12,9 @@ material = SubResource("StandardMaterial3D_hmt4g")
 radius = 0.5527344
 height = 1.107666
 
-[node name="enemy" type="CharacterBody3D" unique_id=1660201768]
+[sub_resource type="BoxShape3D" id="BoxShape3D_jk7c4"]
+
+[node name="enemy" type="CharacterBody3D" unique_id=1660201768 groups=["enemy"]]
 script = ExtResource("1_7k104")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1049772848]
@@ -23,3 +25,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.005493164, 0)
 shape = SubResource("CapsuleShape3D_qi2p4")
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1690948364]
+
+[node name="Hit_box" type="Area3D" parent="." unique_id=286809776]
+collision_layer = 4
+collision_mask = 4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hit_box" unique_id=742308319]
+shape = SubResource("BoxShape3D_jk7c4")
+debug_color = Color(0, 0.64705884, 0, 0.41960785)
