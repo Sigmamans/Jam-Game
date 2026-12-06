@@ -12,7 +12,6 @@ var direction = Vector3()
 	
 
 func _process(delta):
-	nav.target_position = target.position
 	
 	if not is_on_floor(): #gravity handle
 		velocity.y -= gravity * delta
