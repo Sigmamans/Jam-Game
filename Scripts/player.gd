@@ -20,3 +20,7 @@ func _physics_process(_delta: float) -> void:
 	velocity = direction * 20
 	
 	move_and_slide()
+
+
+func _on_punch_area_entered(area: Area3D) -> void:
+	area.get_parent().velocity = velocity + Vector3(1000,1000,1000)
