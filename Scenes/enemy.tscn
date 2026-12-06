@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://th5lmqqu0wih"]
+
+[ext_resource type="Script" uid="uid://u0lsa8tewn8g" path="res://enemy.gd" id="1_7k104"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hmt4g"]
+billboard_mode = 2
+
+[sub_resource type="QuadMesh" id="QuadMesh_4gyqm"]
+material = SubResource("StandardMaterial3D_hmt4g")
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_qi2p4"]
+radius = 0.5527344
+height = 1.107666
+
+[node name="enemy" type="CharacterBody3D" unique_id=1660201768]
+script = ExtResource("1_7k104")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1049772848]
+mesh = SubResource("QuadMesh_4gyqm")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=759235489]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.005493164, 0)
+shape = SubResource("CapsuleShape3D_qi2p4")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1690948364]

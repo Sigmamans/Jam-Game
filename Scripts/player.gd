@@ -1,6 +1,6 @@
 extends CharacterBody3D
 
-var mouseSensitivity = 0.01
+var mouseSensitivity = 0.006
 
 var rot_x = 0
 var rot_y = 0
