@@ -12,6 +12,7 @@ config_version=5
 
 config/name="Gam_jame"
 config/features=PackedStringArray("4.7", "Forward Plus")
+config/icon="res://Sprite/icon.svg"
 
 [display]
 
