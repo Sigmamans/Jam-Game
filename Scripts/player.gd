@@ -44,4 +44,4 @@ func _physics_process(delta: float) -> void:
 		fist.scale = Vector3(0.0001,0.0001,0.0001)
 	
 func _on_punch_area_entered(area: Area3D) -> void:
-	area.get_parent().velocity = velocity + Vector3(1000,1000,1000)
+	area.get_parent().velocity -= camera.transform.basis.z * 200
