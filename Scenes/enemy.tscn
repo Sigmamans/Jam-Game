@@ -1,11 +1,18 @@
 [gd_scene format=3 uid="uid://th5lmqqu0wih"]
 
 [ext_resource type="Script" uid="uid://u0lsa8tewn8g" path="res://enemy.gd" id="1_7k104"]
+[ext_resource type="Texture2D" uid="uid://phs1q6fcqjf1" path="res://Textures/Fucker.png" id="2_1f0kj"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hmt4g"]
+transparency = 1
+shading_mode = 0
+albedo_texture = ExtResource("2_1f0kj")
 billboard_mode = 2
+grow_amount = 0.381
+stencil_flags = 2
 
 [sub_resource type="QuadMesh" id="QuadMesh_4gyqm"]
+lightmap_size_hint = Vector2i(7, 7)
 material = SubResource("StandardMaterial3D_hmt4g")
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_qi2p4"]

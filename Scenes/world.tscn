@@ -64,7 +64,7 @@ mesh = SubResource("BoxMesh_jk7c4")
 shape = SubResource("ConcavePolygonShape3D_8j60k")
 
 [node name="wall2" type="StaticBody3D" parent="NavigationRegion3D" unique_id=216321537]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6555004, 0.9500787, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6555004, 1.536772, 0)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D/wall2" unique_id=871825433]
 mesh = SubResource("BoxMesh_jk7c4")
@@ -94,7 +94,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.1200333, -19.666576)
 
 [node name="enemy" parent="." unique_id=1660201768 instance=ExtResource("4_8j60k")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.418715, 0.6087017, -0.6046181)
-collision_mask = 1
 
 [node name="NavigationAgent3D" parent="enemy" index="2" unique_id=1690948364]
 avoidance_enabled = true

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b30b2bw5vnxin"]
 
 [ext_resource type="Script" uid="uid://bytd40cuwo0fn" path="res://Scripts/player.gd" id="1_4flbx"]
-[ext_resource type="Script" uid="uid://cdwlaefijky6v" path="res://Scenes/camera_3d.gd" id="2_cvnsp"]
+[ext_resource type="Script" uid="uid://cdwlaefijky6v" path="res://Scripts/camera_3d.gd" id="2_cvnsp"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_jk7c4"]
 
