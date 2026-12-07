@@ -10,7 +10,7 @@ var inputDirection:Vector3
 @export var acceleration:Vector3
 @export var accelerationSpeed:float = 40
 
-@export var jumpForce:float = 10
+@export var jumpForce:float = 5
 
 @export var friction:float = 0.9
 @export var gravity:Vector3 = Vector3(0, -10, 0)
@@ -25,7 +25,7 @@ func _physics_process(delta: float) -> void:
 
 	if Input.is_action_just_pressed("jump"):
 		velocity += Vector3.UP * jumpForce
-		
+
 	if not is_on_floor() and inputDirection.y <= 0:
 		acceleration += gravity
 
@@ -33,11 +33,13 @@ func _physics_process(delta: float) -> void:
 	acceleration += direction * accelerationSpeed
 
 	velocity += (acceleration) * delta
-	velocity *= (friction)
-	
+	velocity.x *= friction
+	velocity.z *= friction
+
+	print(velocity)
 
 	move_and_slide()
-	
+
 	if Input.is_action_just_pressed("punch"):
 		fist.scale = Vector3(10,10,10)
 	else:
