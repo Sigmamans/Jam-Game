@@ -5,8 +5,8 @@
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_jk7c4"]
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_jk7c4"]
-size = Vector3(3.03, 1.63, 3.77)
+[sub_resource type="SphereShape3D" id="SphereShape3D_ys1wt"]
+radius = 1.398
 
 [node name="player" type="CharacterBody3D" unique_id=1873589700]
 transform = Transform3D(0.44, 0, 0, 0, 0.44, 0, 0, 0, 0.44, 0, 0, 0)
@@ -25,7 +25,8 @@ collision_layer = 4
 collision_mask = 4
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Camera3D/Punch" unique_id=1808990337]
-shape = SubResource("BoxShape3D_jk7c4")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.206)
+shape = SubResource("SphereShape3D_ys1wt")
 debug_color = Color(0.99215686, 0, 0, 0.41960785)
 
 [connection signal="area_entered" from="Camera3D/Punch" to="." method="_on_punch_area_entered"]

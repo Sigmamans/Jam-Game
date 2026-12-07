@@ -1,5 +1,7 @@
 extends CharacterBody3D
 
+@onready var fist = $Camera3D/Punch/CollisionShape3D
+
 var direction:Vector3
 var facing:Vector3
 @onready var camera:Camera3D = $Camera3D
@@ -31,7 +33,11 @@ func _physics_process(delta: float) -> void:
 	velocity *= (friction)
 
 	move_and_slide()
-
-
+	
+	if Input.is_action_just_pressed("Punch"):
+		fist.scale = Vector3(10,10,10)
+	else:
+		fist.scale = Vector3(0.0001,0.0001,0.0001)
+	
 func _on_punch_area_entered(area: Area3D) -> void:
 	area.get_parent().velocity = velocity + Vector3(1000,1000,1000)
