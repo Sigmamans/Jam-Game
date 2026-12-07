@@ -24,7 +24,7 @@ func _physics_process(delta: float) -> void:
 	inputDirection = inputDirection.normalized()
 
 	if Input.is_action_just_pressed("jump"):
-		velocity += Vector3.UP * jumpForce
+		velocity = Vector3.UP * jumpForce
 
 	if not is_on_floor() and inputDirection.y <= 0:
 		acceleration += gravity
