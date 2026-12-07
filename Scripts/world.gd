@@ -12,13 +12,10 @@ func _ready() -> void:
 		get_tree().current_scene.add_child(r)
 		
 func _physics_process(_delta: float) -> void:
-	if Input.is_action_just_pressed("leave"):
+	if Input.is_action_just_pressed("quit"):
 		get_tree().quit()
 		
-	if Input.is_action_just_pressed("Escape"):
-		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-		
-	if Input.is_action_just_pressed("Punch"):
+	if Input.is_action_just_pressed("punch"):
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 		
 		

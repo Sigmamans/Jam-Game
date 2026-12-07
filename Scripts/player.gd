@@ -8,33 +8,37 @@ var facing:Vector3
 var inputDirection:Vector3
 
 @export var acceleration:Vector3
-@export var accelerationSpeed:float = 10
+@export var accelerationSpeed:float = 40
+
+@export var jumpForce:float = 10
 
 @export var friction:float = 0.9
-
+@export var gravity:Vector3 = Vector3(0, -10, 0)
 
 func _physics_process(delta: float) -> void:
 	acceleration = Vector3.ZERO
-	inputDirection.x = (int(Input.is_action_pressed("Backward")) - int(Input.is_action_pressed("Forward")))
-	#inputDirection.z
-	inputDirection.y = (int(Input.is_action_pressed("Right")) - int(Input.is_action_pressed("Left")))
+	direction = Vector3.ZERO
+	inputDirection.z = (int(Input.is_action_pressed("moveBackward")) - int(Input.is_action_pressed("moveForward")))
+	inputDirection.y = (int(Input.is_action_pressed("moveUp")) - int(Input.is_action_pressed("moveDown")))
+	inputDirection.x = (int(Input.is_action_pressed("moveRight"))) - (int(Input.is_action_pressed("moveLeft")))
 	inputDirection = inputDirection.normalized()
 
-	#direction += (Vector3.UP) * (int(Input.is_action_pressed("Jump")) - int(Input.is_action_pressed("Down")))
+	if Input.is_action_just_pressed("jump"):
+		velocity += Vector3.UP * jumpForce
+		
+	if not is_on_floor() and inputDirection.y <= 0:
+		acceleration += gravity
 
-	direction = inputDirection
+	direction += inputDirection.rotated(Vector3.UP, camera.rotation.y)
+	acceleration += direction * accelerationSpeed
 
-	if Input.is_action_just_pressed("Jump"):
-		pass
-
-	acceleration += Vector3(direction.y, 0, direction.x) * accelerationSpeed * delta
-
-	velocity += (acceleration)
+	velocity += (acceleration) * delta
 	velocity *= (friction)
+	
 
 	move_and_slide()
 	
-	if Input.is_action_just_pressed("Punch"):
+	if Input.is_action_just_pressed("punch"):
 		fist.scale = Vector3(10,10,10)
 	else:
 		fist.scale = Vector3(0.0001,0.0001,0.0001)
