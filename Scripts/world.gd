@@ -6,7 +6,7 @@ extends Node3D
 @onready var enemy = preload("res://Scenes/enemy.tscn")
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-	for i in 3:
+	for i in 30:
 		var r = enemy.instantiate()
 		r.position = Vector3(randi_range(1,50),0,randi_range(1,50))
 		get_tree().current_scene.add_child(r)
