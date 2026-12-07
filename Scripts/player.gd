@@ -1,6 +1,7 @@
 extends CharacterBody3D
 
 @onready var fist = $Camera3D/Punch/CollisionShape3D
+@export var punchForce:float = 20
 
 var direction:Vector3
 var facing:Vector3
@@ -24,7 +25,8 @@ func _physics_process(delta: float) -> void:
 	inputDirection = inputDirection.normalized()
 
 	if Input.is_action_just_pressed("jump"):
-		velocity = Vector3.UP * jumpForce
+		velocity.y = 0
+		velocity += Vector3.UP * jumpForce
 
 	if not is_on_floor() and inputDirection.y <= 0:
 		acceleration += gravity
@@ -36,8 +38,6 @@ func _physics_process(delta: float) -> void:
 	velocity.x *= friction
 	velocity.z *= friction
 
-	print(velocity)
-
 	move_and_slide()
 
 	if Input.is_action_just_pressed("punch"):
@@ -46,4 +46,4 @@ func _physics_process(delta: float) -> void:
 		fist.scale = Vector3(0.0001,0.0001,0.0001)
 	
 func _on_punch_area_entered(area: Area3D) -> void:
-	area.get_parent().velocity -= camera.transform.basis.z * 200
+	area.get_parent().velocity -= (camera.transform.basis.z + Vector3.DOWN) * punchForce
