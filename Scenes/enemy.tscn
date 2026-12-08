@@ -1,22 +1,7 @@
 [gd_scene format=3 uid="uid://th5lmqqu0wih"]
 
 [ext_resource type="Script" uid="uid://u0lsa8tewn8g" path="res://enemy.gd" id="1_7k104"]
-[ext_resource type="Texture2D" uid="uid://phs1q6fcqjf1" path="res://Textures/Fucker.png" id="2_1f0kj"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hmt4g"]
-transparency = 1
-shading_mode = 0
-albedo_texture = ExtResource("2_1f0kj")
-billboard_mode = 3
-particles_anim_h_frames = 1
-particles_anim_v_frames = 1
-particles_anim_loop = false
-grow_amount = 0.381
-stencil_flags = 2
-
-[sub_resource type="QuadMesh" id="QuadMesh_4gyqm"]
-lightmap_size_hint = Vector2i(7, 7)
-material = SubResource("StandardMaterial3D_hmt4g")
+[ext_resource type="Texture2D" uid="uid://b7bd3gj78o32m" path="res://Textures/Fucker-Sheet.png" id="2_1f0kj"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_qi2p4"]
 radius = 0.5527344
@@ -24,11 +9,44 @@ height = 1.107666
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_jk7c4"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_afpow"]
+atlas = ExtResource("2_1f0kj")
+region = Rect2(0, 0, 302, 337)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_287tu"]
+atlas = ExtResource("2_1f0kj")
+region = Rect2(302, 0, 302, 337)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0830c"]
+atlas = ExtResource("2_1f0kj")
+region = Rect2(604, 0, 302, 337)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ghaa6"]
+atlas = ExtResource("2_1f0kj")
+region = Rect2(906, 0, 302, 337)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jk7c4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_afpow")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_287tu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0830c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ghaa6")
+}],
+"loop": 1,
+"name": &"hurt",
+"speed": 30.0
+}]
+
 [node name="enemy" type="CharacterBody3D" unique_id=1660201768 groups=["enemy"]]
 script = ExtResource("1_7k104")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1049772848]
-mesh = SubResource("QuadMesh_4gyqm")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=759235489]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.005493164, 0)
@@ -43,3 +61,12 @@ collision_mask = 4
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Hit_box" unique_id=742308319]
 shape = SubResource("BoxShape3D_jk7c4")
 debug_color = Color(0, 0.64705884, 0, 0.41960785)
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=1091816411]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0, 0)
+billboard = 1
+texture_filter = 2
+sprite_frames = SubResource("SpriteFrames_jk7c4")
+animation = &"hurt"
+
+[connection signal="animation_looped" from="AnimatedSprite3D" to="." method="_on_animated_sprite_3d_animation_looped"]
