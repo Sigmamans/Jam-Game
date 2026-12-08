@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://th5lmqqu0wih"]
 
 [ext_resource type="Script" uid="uid://u0lsa8tewn8g" path="res://enemy.gd" id="1_7k104"]
-[ext_resource type="Texture2D" uid="uid://b7bd3gj78o32m" path="res://Textures/Fucker-Sheet.png" id="2_1f0kj"]
+[ext_resource type="Texture2D" uid="uid://coeel024kaqkh" path="res://Textures/Fucker-hurt-Sheet.png" id="2_1f0kj"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_qi2p4"]
 radius = 0.5527344
@@ -25,7 +25,11 @@ region = Rect2(604, 0, 302, 337)
 atlas = ExtResource("2_1f0kj")
 region = Rect2(906, 0, 302, 337)
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_jk7c4"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_1dp5w"]
+atlas = ExtResource("2_1f0kj")
+region = Rect2(1208, 0, 302, 337)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1f0kj"]
 animations = [{
 "frames": [{
 "duration": 1.0,
@@ -39,10 +43,13 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_ghaa6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1dp5w")
 }],
 "loop": 1,
 "name": &"hurt",
-"speed": 30.0
+"speed": 10.0
 }]
 
 [node name="enemy" type="CharacterBody3D" unique_id=1660201768 groups=["enemy"]]
@@ -66,7 +73,7 @@ debug_color = Color(0, 0.64705884, 0, 0.41960785)
 transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0, 0)
 billboard = 1
 texture_filter = 2
-sprite_frames = SubResource("SpriteFrames_jk7c4")
+sprite_frames = SubResource("SpriteFrames_1f0kj")
 animation = &"hurt"
 
 [connection signal="animation_looped" from="AnimatedSprite3D" to="." method="_on_animated_sprite_3d_animation_looped"]
