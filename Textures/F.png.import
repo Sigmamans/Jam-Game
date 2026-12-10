@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b7bd3gj78o32m"
-path.s3tc="res://.godot/imported/Fucker-Sheet.png-d1660af4b7899836296ce1a542eebffd.s3tc.ctex"
+uid="uid://phs1q6fcqjf1"
+path.s3tc="res://.godot/imported/F.png-f8c5300a1572e2b6863dbd36124f0572.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Textures/Fucker-Sheet.png"
-dest_files=["res://.godot/imported/Fucker-Sheet.png-d1660af4b7899836296ce1a542eebffd.s3tc.ctex"]
+source_file="res://Textures/F.png"
+dest_files=["res://.godot/imported/F.png-f8c5300a1572e2b6863dbd36124f0572.s3tc.ctex"]
 
 [params]
 

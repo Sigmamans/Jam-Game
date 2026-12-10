@@ -1,6 +1,7 @@
 extends CharacterBody3D
 
 @onready var fist = $Camera3D/Punch/CollisionShape3D
+@onready var b = $CollisionShape3D
 @export var punchForce:float = 20
 
 var direction:Vector3
@@ -9,9 +10,18 @@ var facing:Vector3
 var inputDirection:Vector3
 
 @export var acceleration:Vector3
-@export var accelerationSpeed:float = 40
+var accelerationSpeed:float = 0
+@export var walkAccelerationSpeed:float = 40
+@export var sprintAccelerationSpeed:float = 60
+
+var defaultShapeHeight:float = 2.0
+var crouchedShapeHeight:float = 1.0
+var crouchSpeed:float = 0.1
+var crouchAddSpeed:float = 1.1
 
 @export var jumpForce:float = 5
+var jumpBuffer:float = 10
+var jumpTimer:float = 0
 
 @export var friction:float = 0.9
 @export var gravity:Vector3 = Vector3(0, -10, 0)
@@ -25,8 +35,19 @@ func _physics_process(delta: float) -> void:
 	inputDirection = inputDirection.normalized()
 
 	if Input.is_action_just_pressed("jump"):
-		velocity.y = 0
-		velocity += Vector3.UP * jumpForce
+		jumpTimer = jumpBuffer
+	
+	if is_on_floor():
+		if jumpTimer > 0:
+			velocity.y = 0
+			velocity += Vector3.UP * jumpForce
+		
+	if Input.is_action_pressed("sprint"):
+		accelerationSpeed = sprintAccelerationSpeed
+	else:
+		accelerationSpeed = walkAccelerationSpeed
+		
+		
 
 	if not is_on_floor() and inputDirection.y <= 0:
 		acceleration += gravity
@@ -37,8 +58,15 @@ func _physics_process(delta: float) -> void:
 	velocity += (acceleration) * delta
 	velocity.x *= friction
 	velocity.z *= friction
+	
+	if Input.is_action_pressed("crouch"):
+		b.shape.height = lerpf(b.shape.height, crouchedShapeHeight, crouchSpeed)
+		#position.y -= 1
+	else:
+		b.shape.height = lerpf(b.shape.height, defaultShapeHeight, crouchSpeed)
 
 	move_and_slide()
+	jumpTimer -= 1
 
 	if Input.is_action_just_pressed("punch"):
 		fist.scale = Vector3(10,10,10)

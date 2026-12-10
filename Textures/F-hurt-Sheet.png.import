@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://phs1q6fcqjf1"
-path.s3tc="res://.godot/imported/Fucker.png-2b01c81235cbbffdd71d29369e30f4ef.s3tc.ctex"
+uid="uid://coeel024kaqkh"
+path.s3tc="res://.godot/imported/F-hurt-Sheet.png-75b5627d2a7f14c092d40fb23f7f29f7.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Textures/Fucker.png"
-dest_files=["res://.godot/imported/Fucker.png-2b01c81235cbbffdd71d29369e30f4ef.s3tc.ctex"]
+source_file="res://Textures/F-hurt-Sheet.png"
+dest_files=["res://.godot/imported/F-hurt-Sheet.png-75b5627d2a7f14c092d40fb23f7f29f7.s3tc.ctex"]
 
 [params]
 

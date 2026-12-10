@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://b30b2bw5vnxin"]
+
+[ext_resource type="Script" uid="uid://bytd40cuwo0fn" path="res://Scripts/player.gd" id="1_4flbx"]
+[ext_resource type="Script" uid="uid://cdwlaefijky6v" path="res://Scripts/camera_3d.gd" id="2_cvnsp"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_jk7c4"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_ys1wt"]
+radius = 1.398
+
+[node name="player" type="CharacterBody3D" unique_id=1873589700]
+transform = Transform3D(0.44, 0, 0, 0, 0.44, 0, 0, 0, 0.44, 0, 0, 0)
+script = ExtResource("1_4flbx")
+punchForce = null
+acceleration = null
+walkAccelerationSpeed = null
+sprintAccelerationSpeed = null
+jumpForce = null
+friction = null
+gravity = null
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=345018498]
+shape = SubResource("CapsuleShape3D_jk7c4")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1713471373]
+transform = Transform3D(2.2727273, 0, 0, 0, 2.2727273, 0, 0, 0, 2.2727273, 0, 0.55843157, 0)
+script = ExtResource("2_cvnsp")
+
+[node name="Punch" type="Area3D" parent="Camera3D" unique_id=317817556]
+transform = Transform3D(0.44, 0, 0, 0, 0.44, 0, 0, 0, 0.44, 0, -0.24570988, -1.0703429)
+collision_layer = 4
+collision_mask = 4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Camera3D/Punch" unique_id=1808990337]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.206)
+shape = SubResource("SphereShape3D_ys1wt")
+debug_color = Color(0.99215686, 0, 0, 0.41960785)
+
+[connection signal="area_entered" from="Camera3D/Punch" to="." method="_on_punch_area_entered"]

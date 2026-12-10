@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://th5lmqqu0wih"]
 
 [ext_resource type="Script" uid="uid://u0lsa8tewn8g" path="res://enemy.gd" id="1_7k104"]
-[ext_resource type="Texture2D" uid="uid://coeel024kaqkh" path="res://Textures/Fucker-hurt-Sheet.png" id="2_1f0kj"]
+[ext_resource type="Texture2D" uid="uid://coeel024kaqkh" path="res://Textures/F-hurt-Sheet.png" id="2_1f0kj"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_qi2p4"]
 radius = 0.5527344
