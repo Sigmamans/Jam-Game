@@ -75,4 +75,4 @@ func _physics_process(delta: float) -> void:
 	
 func _on_punch_area_entered(area: Area3D) -> void:
 	area.get_parent().velocity -= (camera.transform.basis.z + Vector3.DOWN) * punchForce
-	area.get_parent().hurt_a.play()
+	area.get_parent().hurt()
