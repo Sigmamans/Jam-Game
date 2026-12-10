@@ -29,6 +29,18 @@ region = Rect2(906, 0, 302, 337)
 atlas = ExtResource("2_1f0kj")
 region = Rect2(1208, 0, 302, 337)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_1f0kj"]
+atlas = ExtResource("2_1f0kj")
+region = Rect2(1208, 0, 302, 337)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_auwsv"]
+atlas = ExtResource("2_1f0kj")
+region = Rect2(1208, 0, 302, 337)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8uf12"]
+atlas = ExtResource("2_1f0kj")
+region = Rect2(1208, 0, 302, 337)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_1f0kj"]
 animations = [{
 "frames": [{
@@ -46,6 +58,15 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_1dp5w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1f0kj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_auwsv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8uf12")
 }],
 "loop": 1,
 "name": &"hurt",
