@@ -13,6 +13,7 @@ var inputDirection:Vector3
 var accelerationSpeed:float = 0
 @export var walkAccelerationSpeed:float = 40
 @export var sprintAccelerationSpeed:float = 60
+@export var crouchAccelerationSpeed:float = 20
 
 var defaultShapeHeight:float = 2.0
 var crouchedShapeHeight:float = 1.0
@@ -29,6 +30,7 @@ var jumpTimer:float = 0
 func _physics_process(delta: float) -> void:
 	acceleration = Vector3.ZERO
 	direction = Vector3.ZERO
+	accelerationSpeed = walkAccelerationSpeed
 	inputDirection.z = (int(Input.is_action_pressed("moveBackward")) - int(Input.is_action_pressed("moveForward")))
 	inputDirection.y = (int(Input.is_action_pressed("moveUp")) - int(Input.is_action_pressed("moveDown")))
 	inputDirection.x = (int(Input.is_action_pressed("moveRight"))) - (int(Input.is_action_pressed("moveLeft")))
@@ -44,9 +46,13 @@ func _physics_process(delta: float) -> void:
 		
 	if Input.is_action_pressed("sprint"):
 		accelerationSpeed = sprintAccelerationSpeed
-	else:
-		accelerationSpeed = walkAccelerationSpeed
 		
+	if Input.is_action_pressed("crouch"):
+		accelerationSpeed = crouchAccelerationSpeed
+		b.shape.height = lerpf(b.shape.height, crouchedShapeHeight, crouchSpeed)
+		#position.y -= 1
+	else:
+		b.shape.height = lerpf(b.shape.height, defaultShapeHeight, crouchSpeed)
 		
 
 	if not is_on_floor() and inputDirection.y <= 0:
@@ -59,11 +65,6 @@ func _physics_process(delta: float) -> void:
 	velocity.x *= friction
 	velocity.z *= friction
 	
-	if Input.is_action_pressed("crouch"):
-		b.shape.height = lerpf(b.shape.height, crouchedShapeHeight, crouchSpeed)
-		#position.y -= 1
-	else:
-		b.shape.height = lerpf(b.shape.height, defaultShapeHeight, crouchSpeed)
 
 	move_and_slide()
 	jumpTimer -= 1

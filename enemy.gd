@@ -12,7 +12,7 @@ var acceleration:Vector3
 @export var gravity:Vector3 = Vector3(0, -10, 0)
 
 var health:float
-var maxHealth:float = 8.0
+var maxHealth:float = 3.0
 
 func _ready() -> void:
 	hurt_a.pause()
@@ -43,6 +43,7 @@ func update_target_location(target_location):
 
 func hurt():
 	hurt_a.play()
+	health -= 1
 
 func _on_animated_sprite_3d_animation_looped() -> void:
 	hurt_a.pause()
