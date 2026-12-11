@@ -47,6 +47,32 @@ background_mode = 2
 sky = SubResource("Sky_fj7yv")
 glow_enabled = true
 
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_jk7c4"]
+lifetime_randomness = 0.15
+angle_min = 265.7
+angle_max = 351.40002
+velocity_pivot = Vector3(0, 4.725, 0)
+direction = Vector3(0, 7.255, 0)
+initial_velocity_max = 11.9
+angular_velocity_min = 248.56998
+angular_velocity_max = 719.99994
+collision_mode = 1
+collision_friction = 0.0
+collision_bounce = 0.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8j60k"]
+albedo_color = Color(0.6862745, 0, 0, 1)
+billboard_mode = 1
+use_particle_trails = true
+proximity_fade_enabled = true
+proximity_fade_distance = 2.8
+
+[sub_resource type="RibbonTrailMesh" id="RibbonTrailMesh_8j60k"]
+material = SubResource("StandardMaterial3D_8j60k")
+size = 0.12
+sections = 4
+section_segments = 10
+
 [node name="World" type="Node3D" unique_id=764315221]
 script = ExtResource("1_5a7ea")
 
@@ -95,7 +121,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.1200333, -19.666576)
 [node name="enemy" parent="." unique_id=1660201768 instance=ExtResource("4_8j60k")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.418715, 0.6087017, -0.6046181)
 
-[node name="NavigationAgent3D" parent="enemy" index="2" unique_id=1690948364]
+[node name="NavigationAgent3D" parent="enemy" index="1" unique_id=1690948364]
 avoidance_enabled = true
+
+[node name="GPUParticles3D" parent="enemy" index="4" unique_id=52499349]
+amount = 65
+lifetime = 1.71
+speed_scale = 1.45
+collision_base_size = 1.4
+process_material = SubResource("ParticleProcessMaterial_jk7c4")
+draw_pass_1 = SubResource("RibbonTrailMesh_8j60k")
 
 [editable path="enemy"]
