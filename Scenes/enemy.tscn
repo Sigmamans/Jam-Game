@@ -73,6 +73,24 @@ animations = [{
 "speed": 10.0
 }]
 
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_1f0kj"]
+direction = Vector3(-0.87, 2.07, 41.69)
+spread = 180.0
+initial_velocity_max = 11.49
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_287tu"]
+albedo_color = Color(0.60784316, 0, 0, 1)
+billboard_mode = 1
+use_particle_trails = true
+proximity_fade_distance = 507.68
+
+[sub_resource type="RibbonTrailMesh" id="RibbonTrailMesh_1f0kj"]
+material = SubResource("StandardMaterial3D_287tu")
+size = 0.105
+sections = 4
+section_length = 0.305
+section_segments = 8
+
 [node name="enemy" type="CharacterBody3D" unique_id=1660201768 groups=["enemy"]]
 script = ExtResource("1_7k104")
 
@@ -100,4 +118,17 @@ texture_filter = 2
 sprite_frames = SubResource("SpriteFrames_1f0kj")
 animation = &"hurt"
 
+[node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=52499349]
+emitting = false
+amount = 50
+lifetime = 1.55
+one_shot = true
+speed_scale = 2.2
+explosiveness = 1.0
+randomness = 1.0
+trail_enabled = true
+process_material = SubResource("ParticleProcessMaterial_1f0kj")
+draw_pass_1 = SubResource("RibbonTrailMesh_1f0kj")
+
 [connection signal="animation_looped" from="AnimatedSprite3D" to="." method="_on_animated_sprite_3d_animation_looped"]
+[connection signal="finished" from="GPUParticles3D" to="." method="_on_gpu_particles_3d_finished"]

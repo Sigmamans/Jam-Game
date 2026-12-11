@@ -36,8 +36,12 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	
 	if health <= 0:
-		queue_free()
-	
+		$GPUParticles3D.emitting = true
+		
+		if $CollisionShape3D and $AnimatedSprite3D and $Hit_box:
+			$CollisionShape3D.queue_free()
+			$AnimatedSprite3D.queue_free()
+			$Hit_box.queue_free()
 func update_target_location(target_location):
 	nav.set_target_position(target_location)
 
@@ -47,3 +51,7 @@ func hurt():
 
 func _on_animated_sprite_3d_animation_looped() -> void:
 	hurt_a.pause()
+
+
+func _on_gpu_particles_3d_finished() -> void:
+	queue_free()
