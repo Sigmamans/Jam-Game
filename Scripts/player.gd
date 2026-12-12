@@ -24,17 +24,12 @@ var defaultShapeHeight:float = 2.0
 var crouchedShapeHeight:float = 1.0
 var crouchSpeed:float = 0.1
 var crouchAddSpeed:float = 1.1
-var slideSpeed = 5
-
 
 @export var jumpForce:float = 5
 var jumpBuffer:float = 10
 var jumpTimer:float = 0
 
-var friction:float
-@export var slideFriction:float = 0.95
-@export var normalFriction:float = 0.9
-@export var airFriction:float = 0.93
+@export var friction:float = 0.9
 @export var gravity:Vector3 = Vector3(0, -10, 0)
 
 func _physics_process(delta: float) -> void:
@@ -50,18 +45,14 @@ func _physics_process(delta: float) -> void:
 		jumpTimer = jumpBuffer
 	
 	if is_on_floor():
-		friction = normalFriction
 		if jumpTimer > 0:
 			velocity.y = 0
 			velocity += Vector3.UP * jumpForce
-	else:
-		friction = airFriction
 		
 	if Input.is_action_pressed("sprint"):
 		accelerationSpeed = sprintAccelerationSpeed
 		
 	if Input.is_action_pressed("crouch"):
-		friction = slideFriction
 		accelerationSpeed = crouchAccelerationSpeed
 		b.shape.height = lerpf(b.shape.height, crouchedShapeHeight, crouchSpeed)
 		#position.y -= 1
@@ -79,13 +70,7 @@ func _physics_process(delta: float) -> void:
 	velocity.x *= friction
 	velocity.z *= friction
 	
-<<<<<<< HEAD
 	
-=======
-	if Input.is_action_just_pressed("crouch") and is_on_floor():
-		velocity += direction * slideSpeed
-
->>>>>>> d472bf5bc3c38d09b650d37738b37db964d9ed62
 	move_and_slide()
 	jumpTimer -= 1
 
