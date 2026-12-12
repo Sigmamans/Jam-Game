@@ -74,12 +74,12 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	jumpTimer -= 1
 
-	#if Input.is_action_just_pressed("punch"):
-		#fist.scale = Vector3(1,1,1)
-		#fist_part2.scale = Vector3(1,1,1)
-	#else:
-		#fist.scale = Vector3(0.00001,0.00001,0.00001)
-		#fist_part2.scale = Vector3(0.00001,0.00001,0.00001)
+	if Input.is_action_just_pressed("punch"):
+		fist.scale = Vector3(10,10,10)
+		fist_part2.scale = Vector3(10,10,10)
+	else:
+		fist.scale = Vector3(0.00001,0.00001,0.00001)
+		fist_part2.scale = Vector3(0.00001,0.00001,0.00001)
 		
 	
 		
