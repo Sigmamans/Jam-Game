@@ -3,7 +3,7 @@ extends CharacterBody3D
 @onready var fist = $Camera3D/Punch/CollisionShape3D
 @onready var b = $CollisionShape3D
 @export var punchForce:float = 20
-
+var punchDamage:float = 1
 var direction:Vector3
 var facing:Vector3
 @onready var camera:Camera3D = $Camera3D
@@ -86,5 +86,6 @@ func _physics_process(delta: float) -> void:
 		fist.scale = Vector3(0.0001,0.0001,0.0001)
 	
 func _on_punch_area_entered(area: Area3D) -> void:
-	area.get_parent().velocity -= (camera.transform.basis.z + Vector3.DOWN) * punchForce
+	area.get_parent().velocity -= (camera.transform.basis.z + Vector3.FORWARD) * punchForce
 	area.get_parent().hurt()
+	area.get_parent().health -= punchDamage

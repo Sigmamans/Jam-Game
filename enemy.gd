@@ -7,6 +7,7 @@ extends CharacterBody3D
 
 var accelerationSpeed:float = 30
 var acceleration:Vector3
+var life_switch = true
 
 @export var friction:float = 0.95
 @export var gravity:Vector3 = Vector3(0, -10, 0)
@@ -35,15 +36,27 @@ func _physics_process(delta: float) -> void:
 	
 	move_and_slide()
 	
-	if health <= 0:
-		queue_free()
-	
+	if health <= 0 and life_switch:
+		print(1)
+		$GPUParticles3D.emitting = true
+		$CollisionShape3D.queue_free()
+		$AnimatedSprite3D.queue_free()
+		$Hit_box.queue_free()
+		life_switch = false
+
 func update_target_location(target_location):
 	nav.set_target_position(target_location)
 
 func hurt():
 	hurt_a.play()
-	health -= 1
+	
 
 func _on_animated_sprite_3d_animation_looped() -> void:
 	hurt_a.pause()
+
+
+
+
+
+func _on_gpu_particles_3d_finished() -> void:
+	queue_free()
