@@ -5,12 +5,6 @@
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_jk7c4"]
 
-<<<<<<< HEAD
-[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_cvnsp"]
-data = PackedVector3Array(0, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, 0, 0.5, 0.5, 0, 0.5, -0.5, 0.5, -0.5, 0.5, 0, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, 0, 0.5, -0.5, 0, 0.5, 0.5, -0.5, -0.5, -0.5, 0, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, -0.5)
-
-=======
->>>>>>> 0219036de25d19faa79b70569dc883c9b269c9fc
 [node name="player" type="CharacterBody3D" unique_id=1873589700]
 transform = Transform3D(0.44, 0, 0, 0, 0.44, 0, 0, 0, 0.44, 0, 0, 0)
 script = ExtResource("1_4flbx")
@@ -23,27 +17,8 @@ transform = Transform3D(2.2727273, 0, 0, 0, 2.2727273, 0, 0, 0, 2.2727273, 0, 0.
 script = ExtResource("2_cvnsp")
 
 [node name="Punch" type="Area3D" parent="Camera3D" unique_id=317817556]
-<<<<<<< HEAD
-<<<<<<< HEAD
-transform = Transform3D(0.44, 0, 0, 0, 0.44, 0, 0, 0, 0.44, 0, -0.24570988, -1.0703429)
-collision_layer = 4
-collision_mask = 4
-
-[node name="CollisionShape3D3" type="CollisionShape3D" parent="Camera3D/Punch" unique_id=1524432077]
-transform = Transform3D(2.5257077, 0, 0, 0, -8.1952464e-08, -1.5940837, 0, 1.8748541, -6.967962e-08, 0, 0.06063689, 1.5238698)
-shape = SubResource("ConcavePolygonShape3D_cvnsp")
-debug_color = Color(0.9843137, 0, 0, 0.41960785)
-
-=======
-<<<<<<< HEAD
-transform = Transform3D(0.44, 0, 0, 0, 0.44, 0, 0, 0, 0.44, 0, 0, 0)
-=======
-transform = Transform3D(0.44, 0, 0, 0, 1.2365702, 0, 0, 0, 0.44, 0, -0.89589244, -1.0703429)
->>>>>>> f709915651e1afb966f5e358f89645e1c53f69e4
->>>>>>> caad9231930d1d64243aff7e0684b1be352eb0e6
 transform = Transform3D(0.44, 0, 0, 0, 0.44, 0, 0, 0, 0.44, 0, 0, 0)
 collision_layer = 4
 collision_mask = 4
 
->>>>>>> 0219036de25d19faa79b70569dc883c9b269c9fc
 [connection signal="area_entered" from="Camera3D/Punch" to="." method="_on_punch_area_entered"]
