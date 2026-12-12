@@ -1,13 +1,18 @@
 extends CharacterBody3D
 
 @onready var fist = $Camera3D/Punch/CollisionShape3D
+@onready var fist_part2 = $Camera3D/Punch/CollisionShape3D2
 @onready var b = $CollisionShape3D
-@export var punchForce:float = 20
-var punchDamage:float = 1
+@export var punchForce:float = 10
+var punchDamage:float = 10
 var direction:Vector3
 var facing:Vector3
 @onready var camera:Camera3D = $Camera3D
 var inputDirection:Vector3
+
+var blood:float = 0
+
+
 
 @export var acceleration:Vector3
 var accelerationSpeed:float = 0
@@ -65,16 +70,24 @@ func _physics_process(delta: float) -> void:
 	velocity.x *= friction
 	velocity.z *= friction
 	
-
+	
 	move_and_slide()
 	jumpTimer -= 1
 
-	if Input.is_action_just_pressed("punch"):
-		fist.scale = Vector3(10,10,10)
-	else:
-		fist.scale = Vector3(0.0001,0.0001,0.0001)
+	#if Input.is_action_just_pressed("punch"):
+		#fist.scale = Vector3(1,1,1)
+		#fist_part2.scale = Vector3(1,1,1)
+	#else:
+		#fist.scale = Vector3(0.00001,0.00001,0.00001)
+		#fist_part2.scale = Vector3(0.00001,0.00001,0.00001)
+		
 	
+		
+	#print($Camera3D/Punch.get_overlapping_areas())
 func _on_punch_area_entered(area: Area3D) -> void:
-	area.get_parent().velocity -= (camera.transform.basis.z + Vector3.FORWARD) * punchForce
+	area.get_parent().velocity -= (camera.transform.basis.z) * punchForce
 	area.get_parent().hurt()
 	area.get_parent().health -= punchDamage
+	area.get_parent().stunMeter += 50
+	
+	

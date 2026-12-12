@@ -92,6 +92,7 @@ section_length = 0.305
 section_segments = 8
 
 [node name="enemy" type="CharacterBody3D" unique_id=1660201768 groups=["enemy"]]
+collision_layer = 5
 script = ExtResource("1_7k104")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=759235489]

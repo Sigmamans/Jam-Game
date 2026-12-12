@@ -4,6 +4,7 @@ extends CharacterBody3D
 @onready var hurt_a = $AnimatedSprite3D
 @onready var nav = $NavigationAgent3D
 
+var stunMeter = 0
 
 var accelerationSpeed:float = 30
 var acceleration:Vector3
@@ -13,7 +14,7 @@ var life_switch = true
 @export var gravity:Vector3 = Vector3(0, -10, 0)
 
 var health:float
-var maxHealth:float = 3.0
+var maxHealth:float = 200.0
 
 func _ready() -> void:
 	hurt_a.pause()
@@ -23,6 +24,13 @@ func _physics_process(delta: float) -> void:
 	acceleration = Vector3.ZERO
 	if not is_on_floor():
 		acceleration += gravity
+	
+	if stunMeter > 0:
+		stunMeter -= 1
+	
+	if stunMeter > 100:
+		print("stunned")
+		stunMeter = 0
 	
 	var next_location = nav.get_next_path_position()
 	var current_location = global_transform.origin
