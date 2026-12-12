@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bybf0ba8xx2n7"
-path="res://.godot/imported/numbers.png-930210ef545a92feac671c5a98f71176.ctex"
+uid="uid://btdqa1dhnwvvx"
+path="res://.godot/imported/bruh.png-ceea42b58b5069f5d47853fba4b1e90a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://numbers.png"
-dest_files=["res://.godot/imported/numbers.png-930210ef545a92feac671c5a98f71176.ctex"]
+source_file="res://Textures/bruh.png"
+dest_files=["res://.godot/imported/bruh.png-ceea42b58b5069f5d47853fba4b1e90a.ctex"]
 
 [params]
 

@@ -2,9 +2,12 @@
 
 [ext_resource type="Script" uid="uid://bytd40cuwo0fn" path="res://Scripts/player.gd" id="1_4flbx"]
 [ext_resource type="Script" uid="uid://cdwlaefijky6v" path="res://Scripts/camera_3d.gd" id="2_cvnsp"]
-[ext_resource type="Texture2D" uid="uid://btdqa1dhnwvvx" path="res://bruh.png" id="3_fkybt"]
-[ext_resource type="Texture2D" uid="uid://gn2qd87iolnk" path="res://flask.png" id="4_x3wgy"]
-[ext_resource type="Texture2D" uid="uid://bybf0ba8xx2n7" path="res://numbers.png" id="5_3smsa"]
+[ext_resource type="Texture2D" uid="uid://btdqa1dhnwvvx" path="res://Textures/bruh.png" id="3_fkybt"]
+[ext_resource type="Texture2D" uid="uid://bybf0ba8xx2n7" path="res://Textures/numbers.png" id="5_3smsa"]
+[ext_resource type="Script" uid="uid://cdjvupqdmbpbs" path="res://Scenes/bruh.gd" id="5_x3wgy"]
+[ext_resource type="Texture2D" uid="uid://c5dtaha15oyo4" path="res://Textures/flask.png" id="6_8erm5"]
+[ext_resource type="Texture2D" uid="uid://dr2w51gg8fkpy" path="res://Textures/gloop.png" id="7_f1ek2"]
+[ext_resource type="Script" uid="uid://c4g81kav3050v" path="res://Scenes/gloop.gd" id="8_tx1dd"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_jk7c4"]
 
@@ -32,24 +35,33 @@ transform = Transform3D(3.012039, 0, 0, 0, -2.1262575e-07, -1.6923488, 0, 4.8643
 shape = SubResource("ConcavePolygonShape3D_cvnsp")
 debug_color = Color(1, 0, 0, 0.41960785)
 
-[node name="Node2D" type="Node2D" parent="." unique_id=483778691]
+[node name="UI" type="Node2D" parent="." unique_id=483778691]
 
-[node name="Bruh" type="Sprite2D" parent="." unique_id=1063912460]
+[node name="Bruh" type="Sprite2D" parent="UI" unique_id=1063912460]
 texture_filter = 1
 position = Vector2(302, 171.00002)
 scale = Vector2(3.020977, 2.8020427)
 texture = ExtResource("3_fkybt")
+script = ExtResource("5_x3wgy")
 
-[node name="Flask" type="Sprite2D" parent="." unique_id=298935967]
-texture_filter = 1
-position = Vector2(144.00002, 165)
-scale = Vector2(1.9776531, 1.9627613)
-texture = ExtResource("4_x3wgy")
-
-[node name="Numbers" type="Sprite2D" parent="." unique_id=411982338]
+[node name="Numbers" type="Sprite2D" parent="UI" unique_id=411982338]
 texture_filter = 1
 position = Vector2(334, 218)
 scale = Vector2(7.4850717, 7.0612264)
 texture = ExtResource("5_3smsa")
+
+[node name="Flask" type="Sprite2D" parent="UI" unique_id=1768666949]
+texture_filter = 1
+position = Vector2(123, 163)
+scale = Vector2(1.939394, 2)
+texture = ExtResource("6_8erm5")
+
+[node name="Gloop" type="Sprite2D" parent="UI" unique_id=324777908]
+z_index = -3
+position = Vector2(129.32, 243.835)
+rotation = 3.1415927
+scale = Vector2(2.708, -0.654)
+texture = ExtResource("7_f1ek2")
+script = ExtResource("8_tx1dd")
 
 [connection signal="area_entered" from="Camera3D/Punch" to="." method="_on_punch_area_entered"]

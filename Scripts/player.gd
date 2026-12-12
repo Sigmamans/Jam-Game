@@ -80,7 +80,7 @@ func _physics_process(delta: float) -> void:
 			area.get_parent().hurt()
 			area.get_parent().health -= punchDamage
 			area.get_parent().stunMeter += 50
-		
+			blood += 1
 	
 		
 	#print($Camera3D/Punch.get_overlapping_areas())
