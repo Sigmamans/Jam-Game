@@ -142,6 +142,7 @@ gi_mode = 0
 gi_mode = 0
 
 [node name="Cylinder" parent="NavigationRegion3D/areana/areana" index="7" unique_id=1485080517]
+transform = Transform3D(9.807488, 0, 0, 0, 0.2258489, 0, 0, 0, 9.807488, 0, -22.354048, 0)
 gi_mode = 0
 
 [node name="Cylinder_001" parent="NavigationRegion3D/areana/areana" index="8" unique_id=303176643]
