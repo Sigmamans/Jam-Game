@@ -5,6 +5,9 @@
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_jk7c4"]
 
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_cvnsp"]
+data = PackedVector3Array(0, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, 0, 0.5, 0.5, 0, 0.5, -0.5, 0.5, -0.5, 0.5, 0, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, 0, 0.5, -0.5, 0, 0.5, 0.5, -0.5, -0.5, -0.5, 0, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, -0.5)
+
 [node name="player" type="CharacterBody3D" unique_id=1873589700]
 transform = Transform3D(0.44, 0, 0, 0, 0.44, 0, 0, 0, 0.44, 0, 0, 0)
 script = ExtResource("1_4flbx")
@@ -20,5 +23,10 @@ script = ExtResource("2_cvnsp")
 transform = Transform3D(0.44, 0, 0, 0, 0.44, 0, 0, 0, 0.44, 0, 0, 0)
 collision_layer = 4
 collision_mask = 4
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Camera3D/Punch" unique_id=1777908151]
+transform = Transform3D(3.012039, 0, 0, 0, -2.1262575e-07, -1.6923488, 0, 4.8643103, -7.397492e-08, 0, -0.6376474, -2.2870007)
+shape = SubResource("ConcavePolygonShape3D_cvnsp")
+debug_color = Color(1, 0, 0, 0.41960785)
 
 [connection signal="area_entered" from="Camera3D/Punch" to="." method="_on_punch_area_entered"]
