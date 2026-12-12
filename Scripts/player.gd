@@ -1,8 +1,6 @@
 extends CharacterBody3D
 
 @onready var punch = $Camera3D/Punch
-@onready var fist:CollisionShape3D = $Camera3D/Punch/CollisionShape3D
-@onready var fist_part2 = $Camera3D/Punch/CollisionShape3D2
 @onready var b = $CollisionShape3D
 @export var punchForce:float = 10
 var punchDamage:float = 10
