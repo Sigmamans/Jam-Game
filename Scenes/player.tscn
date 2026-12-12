@@ -24,6 +24,7 @@ script = ExtResource("2_cvnsp")
 
 [node name="Punch" type="Area3D" parent="Camera3D" unique_id=317817556]
 <<<<<<< HEAD
+<<<<<<< HEAD
 transform = Transform3D(0.44, 0, 0, 0, 0.44, 0, 0, 0, 0.44, 0, -0.24570988, -1.0703429)
 collision_layer = 4
 collision_mask = 4
@@ -39,6 +40,8 @@ transform = Transform3D(0.44, 0, 0, 0, 0.44, 0, 0, 0, 0.44, 0, 0, 0)
 =======
 transform = Transform3D(0.44, 0, 0, 0, 1.2365702, 0, 0, 0, 0.44, 0, -0.89589244, -1.0703429)
 >>>>>>> f709915651e1afb966f5e358f89645e1c53f69e4
+>>>>>>> caad9231930d1d64243aff7e0684b1be352eb0e6
+transform = Transform3D(0.44, 0, 0, 0, 0.44, 0, 0, 0, 0.44, 0, 0, 0)
 collision_layer = 4
 collision_mask = 4
 
