@@ -120,31 +120,31 @@ transform = Transform3D(2.125, 0, 0, 0, 2.125, 0, 0, 0, 2.125, 0, -0.14121795, -
 
 [node name="areana" parent="NavigationRegion3D/areana" unique_id=989191486 instance=ExtResource("3_5ukr8")]
 
-[node name="Cube" parent="NavigationRegion3D/areana/areana" index="0" unique_id=1490659502]
+[node name="Cube" parent="NavigationRegion3D/areana/areana" index="0" unique_id=200208951]
 gi_mode = 0
 
-[node name="Cube_001" parent="NavigationRegion3D/areana/areana" index="1" unique_id=263434418]
+[node name="Cube_001" parent="NavigationRegion3D/areana/areana" index="1" unique_id=1166283138]
 gi_mode = 0
 
-[node name="Cube_002" parent="NavigationRegion3D/areana/areana" index="2" unique_id=1013597585]
+[node name="Cube_002" parent="NavigationRegion3D/areana/areana" index="2" unique_id=994100889]
 gi_mode = 0
 
-[node name="Cube_003" parent="NavigationRegion3D/areana/areana" index="3" unique_id=1265871025]
+[node name="Cube_003" parent="NavigationRegion3D/areana/areana" index="3" unique_id=1618786078]
 gi_mode = 0
 
-[node name="Cube_004" parent="NavigationRegion3D/areana/areana" index="4" unique_id=1236359754]
+[node name="Cube_004" parent="NavigationRegion3D/areana/areana" index="4" unique_id=95306215]
 gi_mode = 0
 
-[node name="Cube_005" parent="NavigationRegion3D/areana/areana" index="5" unique_id=424116175]
+[node name="Cube_005" parent="NavigationRegion3D/areana/areana" index="5" unique_id=1587263644]
 gi_mode = 0
 
-[node name="Cube_006" parent="NavigationRegion3D/areana/areana" index="6" unique_id=2125060204]
+[node name="Cube_006" parent="NavigationRegion3D/areana/areana" index="6" unique_id=910461681]
 gi_mode = 0
 
-[node name="Cylinder" parent="NavigationRegion3D/areana/areana" index="7" unique_id=1505807262]
+[node name="Cylinder" parent="NavigationRegion3D/areana/areana" index="7" unique_id=1485080517]
 gi_mode = 0
 
-[node name="Cylinder_001" parent="NavigationRegion3D/areana/areana" index="8" unique_id=1479645012]
+[node name="Cylinder_001" parent="NavigationRegion3D/areana/areana" index="8" unique_id=303176643]
 gi_mode = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/areana" unique_id=1101319535]
