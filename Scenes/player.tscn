@@ -8,6 +8,8 @@
 [ext_resource type="Texture2D" uid="uid://c5dtaha15oyo4" path="res://Textures/flask.png" id="6_8erm5"]
 [ext_resource type="Texture2D" uid="uid://dr2w51gg8fkpy" path="res://Textures/gloop.png" id="7_f1ek2"]
 [ext_resource type="Script" uid="uid://c4g81kav3050v" path="res://Scenes/gloop.gd" id="8_tx1dd"]
+[ext_resource type="Texture2D" uid="uid://cmn03qsihtp43" path="res://Textures/punchLeft-322x430.png" id="10_tx1dd"]
+[ext_resource type="Texture2D" uid="uid://b4xcbc832xorp" path="res://Textures/punchRight-322x430.png" id="11_gymyn"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_jk7c4"]
 
@@ -63,5 +65,17 @@ rotation = 3.1415927
 scale = Vector2(2.708, -0.654)
 texture = ExtResource("7_f1ek2")
 script = ExtResource("8_tx1dd")
+
+[node name="PunchRight322x430" type="Sprite2D" parent="." unique_id=260837827]
+texture_filter = 1
+position = Vector2(1207, 517.00006)
+scale = Vector2(5.416149, 4.7418604)
+texture = ExtResource("11_gymyn")
+
+[node name="PunchLeft322x430" type="Sprite2D" parent="." unique_id=779079204]
+texture_filter = 1
+position = Vector2(621.99994, 520)
+scale = Vector2(5.194613, 4.4658537)
+texture = ExtResource("10_tx1dd")
 
 [connection signal="area_entered" from="Camera3D/Punch" to="." method="_on_punch_area_entered"]

@@ -32,6 +32,8 @@ var jumpTimer:float = 0
 @export var gravity:Vector3 = Vector3(0, -10, 0)
 
 func _physics_process(delta: float) -> void:
+	punchDamage = blood
+	punchForce = blood * 3
 	acceleration = Vector3.ZERO
 	direction = Vector3.ZERO
 	accelerationSpeed = walkAccelerationSpeed
