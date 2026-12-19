@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c8ywx77vudtbv"
-path="res://.godot/imported/punchRight.png-dce5656241d5f6a3c673c81fdc9710e8.ctex"
+uid="uid://cehqfg3myvi50"
+path="res://.godot/imported/splat - Copy.png-7eae85508706abfcf2d754a5c01ccfc9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Textures/punchRight.png"
-dest_files=["res://.godot/imported/punchRight.png-dce5656241d5f6a3c673c81fdc9710e8.ctex"]
+source_file="res://Textures/splat - Copy.png"
+dest_files=["res://.godot/imported/splat - Copy.png-7eae85508706abfcf2d754a5c01ccfc9.ctex"]
 
 [params]
 

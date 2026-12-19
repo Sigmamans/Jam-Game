@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://th5lmqqu0wih"]
 
-[ext_resource type="Script" uid="uid://u0lsa8tewn8g" path="res://enemy.gd" id="1_7k104"]
+[ext_resource type="Script" uid="uid://u0lsa8tewn8g" path="res://Scripts/enemy.gd" id="1_7k104"]
 [ext_resource type="Texture2D" uid="uid://coeel024kaqkh" path="res://Textures/F-hurt-Sheet.png" id="2_1f0kj"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_qi2p4"]
@@ -91,9 +91,16 @@ sections = 4
 section_length = 0.305
 section_segments = 8
 
+[sub_resource type="SphereShape3D" id="SphereShape3D_1f0kj"]
+radius = 5.315
+
 [node name="enemy" type="CharacterBody3D" unique_id=1660201768 groups=["enemy"]]
-collision_layer = 5
+collision_layer = 4
+collision_mask = 7
 input_ray_pickable = false
+slide_on_ceiling = false
+floor_stop_on_slope = false
+floor_constant_speed = true
 floor_max_angle = 1.3962634
 script = ExtResource("1_7k104")
 
@@ -134,6 +141,12 @@ fixed_fps = 55
 trail_enabled = true
 process_material = SubResource("ParticleProcessMaterial_1f0kj")
 draw_pass_1 = SubResource("RibbonTrailMesh_1f0kj")
+
+[node name="ShapeCast3D" type="ShapeCast3D" parent="." unique_id=2005585621]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04536742, 0)
+shape = SubResource("SphereShape3D_1f0kj")
+target_position = Vector3(0, 0, 0)
+margin = 1.1
 
 [connection signal="animation_looped" from="AnimatedSprite3D" to="." method="_on_animated_sprite_3d_animation_looped"]
 [connection signal="finished" from="GPUParticles3D" to="." method="_on_gpu_particles_3d_finished"]

@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://dv7fdnmi11bp5"]
+
+[ext_resource type="Texture2D" uid="uid://t2q5oj2iyoiy" path="res://Textures/splat.png" id="1_qogo3"]
+[ext_resource type="Texture2D" uid="uid://cehqfg3myvi50" path="res://Textures/splat - Copy.png" id="2_swdn2"]
+[ext_resource type="Script" uid="uid://cperj0f3335qk" path="res://Scripts/blood_splat.gd" id="3_dv70o"]
+
+[node name="blood_splat" type="Decal" unique_id=1708581343]
+size = Vector3(5, 5, 5)
+texture_albedo = ExtResource("1_qogo3")
+texture_normal = ExtResource("2_swdn2")
+texture_orm = ExtResource("2_swdn2")
+texture_emission = ExtResource("2_swdn2")
+upper_fade = 1.5397278e-05
+lower_fade = 1e-05
+script = ExtResource("3_dv70o")

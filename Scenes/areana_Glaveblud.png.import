@@ -2,20 +2,24 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dygofrr70ib48"
-path="res://.godot/imported/punchLeft.jpg-22822288ef4d64753711050ebe932373.ctex"
+uid="uid://c52hfmpuo562h"
+path.s3tc="res://.godot/imported/areana_Glaveblud.png-91a65edead30cf5368505a6be3a573f7.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
+}
+generator_parameters={
+"md5": "7834b2287dc56b059817434620616ae2"
 }
 
 [deps]
 
-source_file="res://Textures/punchLeft.jpg"
-dest_files=["res://.godot/imported/punchLeft.jpg-22822288ef4d64753711050ebe932373.ctex"]
+source_file="res://Scenes/areana_Glaveblud.png"
+dest_files=["res://.godot/imported/areana_Glaveblud.png-91a65edead30cf5368505a6be3a573f7.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
@@ -24,7 +28,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=false
+mipmaps/generate=true
 mipmaps/limit=-1
 mipmaps/preserve_alpha_test_coverage=false
 mipmaps/alpha_test_threshold=0.5
@@ -40,4 +44,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

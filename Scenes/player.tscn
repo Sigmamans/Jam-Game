@@ -3,13 +3,11 @@
 [ext_resource type="Script" uid="uid://bytd40cuwo0fn" path="res://Scripts/player.gd" id="1_4flbx"]
 [ext_resource type="Script" uid="uid://cdwlaefijky6v" path="res://Scripts/camera_3d.gd" id="2_cvnsp"]
 [ext_resource type="Texture2D" uid="uid://btdqa1dhnwvvx" path="res://Textures/bruh.png" id="3_fkybt"]
-[ext_resource type="Texture2D" uid="uid://bybf0ba8xx2n7" path="res://Textures/numbers.png" id="5_3smsa"]
-[ext_resource type="Script" uid="uid://cdjvupqdmbpbs" path="res://Scenes/bruh.gd" id="5_x3wgy"]
-[ext_resource type="Texture2D" uid="uid://c5dtaha15oyo4" path="res://Textures/flask.png" id="6_8erm5"]
-[ext_resource type="Texture2D" uid="uid://dr2w51gg8fkpy" path="res://Textures/gloop.png" id="7_f1ek2"]
-[ext_resource type="Script" uid="uid://c4g81kav3050v" path="res://Scenes/gloop.gd" id="8_tx1dd"]
+[ext_resource type="Script" uid="uid://b7cs5kacwfce6" path="res://Scripts/ui.gd" id="3_pu2lt"]
+[ext_resource type="Script" uid="uid://cdjvupqdmbpbs" path="res://Scripts/bruh.gd" id="5_x3wgy"]
 [ext_resource type="Texture2D" uid="uid://cmn03qsihtp43" path="res://Textures/punchLeft-322x430.png" id="10_tx1dd"]
 [ext_resource type="Texture2D" uid="uid://b4xcbc832xorp" path="res://Textures/punchRight-322x430.png" id="11_gymyn"]
+[ext_resource type="Texture2D" uid="uid://c2wxdl2y8av4n" path="res://Textures/C6C4AB59-8A86-4BD9-B361-7EA55A5772FB-322x430.png" id="12_ukyrk"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_jk7c4"]
 
@@ -18,6 +16,7 @@ data = PackedVector3Array(0, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0, 0.5, 
 
 [node name="player" type="CharacterBody3D" unique_id=1873589700]
 transform = Transform3D(0.44, 0, 0, 0, 0.44, 0, 0, 0, 0.44, 0, 0, 0)
+collision_layer = 2
 script = ExtResource("1_4flbx")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=345018498]
@@ -38,44 +37,43 @@ shape = SubResource("ConcavePolygonShape3D_cvnsp")
 debug_color = Color(1, 0, 0, 0.41960785)
 
 [node name="UI" type="Node2D" parent="." unique_id=483778691]
+script = ExtResource("3_pu2lt")
 
 [node name="Bruh" type="Sprite2D" parent="UI" unique_id=1063912460]
 texture_filter = 1
-position = Vector2(302, 171.00002)
+position = Vector2(109, 171.00002)
 scale = Vector2(3.020977, 2.8020427)
 texture = ExtResource("3_fkybt")
 script = ExtResource("5_x3wgy")
 
-[node name="Numbers" type="Sprite2D" parent="UI" unique_id=411982338]
-texture_filter = 1
-position = Vector2(334, 218)
-scale = Vector2(7.4850717, 7.0612264)
-texture = ExtResource("5_3smsa")
+[node name="Hand_guide" type="Node2D" parent="UI" unique_id=1827881936 groups=["player"]]
+position = Vector2(179, 45)
 
-[node name="Flask" type="Sprite2D" parent="UI" unique_id=1768666949]
-texture_filter = 1
-position = Vector2(123, 163)
-scale = Vector2(1.939394, 2)
-texture = ExtResource("6_8erm5")
+[node name="Hands" type="CharacterBody2D" parent="UI" unique_id=2085658945]
 
-[node name="Gloop" type="Sprite2D" parent="UI" unique_id=324777908]
-z_index = -3
-position = Vector2(129.32, 243.835)
-rotation = 3.1415927
-scale = Vector2(2.708, -0.654)
-texture = ExtResource("7_f1ek2")
-script = ExtResource("8_tx1dd")
-
-[node name="PunchRight322x430" type="Sprite2D" parent="." unique_id=260837827]
+[node name="PunchLeft322x430" type="Sprite2D" parent="UI/Hands" unique_id=779079204]
 texture_filter = 1
-position = Vector2(1207, 517.00006)
+position = Vector2(822.5073, 488.5)
+scale = Vector2(5.194613, 4.4658537)
+texture = ExtResource("10_tx1dd")
+
+[node name="PunchRight322x430" type="Sprite2D" parent="UI/Hands" unique_id=260837827]
+texture_filter = 1
+position = Vector2(1141.5073, 478.5)
 scale = Vector2(5.416149, 4.7418604)
 texture = ExtResource("11_gymyn")
 
-[node name="PunchLeft322x430" type="Sprite2D" parent="." unique_id=779079204]
+[node name="Fistleft" type="Sprite2D" parent="UI/Hands" unique_id=1493405101]
 texture_filter = 1
-position = Vector2(621.99994, 520)
-scale = Vector2(5.194613, 4.4658537)
-texture = ExtResource("10_tx1dd")
+position = Vector2(748.5073, 616.5)
+scale = Vector2(6.655325, 5.1436186)
+texture = ExtResource("12_ukyrk")
+
+[node name="Fistright" type="Sprite2D" parent="UI/Hands" unique_id=139265670]
+texture_filter = 1
+position = Vector2(1172.5073, 623.5)
+rotation = -3.1415925
+scale = Vector2(7.0040784, -5.1436186)
+texture = ExtResource("12_ukyrk")
 
 [connection signal="area_entered" from="Camera3D/Punch" to="." method="_on_punch_area_entered"]

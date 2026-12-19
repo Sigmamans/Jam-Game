@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dj121t2pbkdq7"
-path="res://.godot/imported/areana.glb-b0cdb321e5a3ea271f07171e7e22b935.scn"
+path="res://.godot/imported/areana.glb-9055c9395b1fc1e8b71062a05419ddaf.scn"
 
 [deps]
 
-source_file="res://areana.glb"
-dest_files=["res://.godot/imported/areana.glb-b0cdb321e5a3ea271f07171e7e22b935.scn"]
+source_file="res://Scenes/areana.glb"
+dest_files=["res://.godot/imported/areana.glb-9055c9395b1fc1e8b71062a05419ddaf.scn"]
 
 [params]
 
